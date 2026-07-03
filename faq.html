@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - AI Resume Reviewer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+    <div class="container">
+        <a class="navbar-brand" href="index.html"><i class="bi bi-file-earmark-text-fill brand-icon"></i><span class="brand-text">AI Resume <span class="brand-highlight">Reviewer</span></span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-house-door"></i> Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="reviewer.html"><i class="bi bi-upload"></i> Resume Review</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html"><i class="bi bi-info-circle"></i> About</a></li>
+                <li class="nav-item"><a class="nav-link" href="faq.html"><i class="bi bi-question-circle"></i> FAQ</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html"><i class="bi bi-envelope"></i> Contact</a></li>
+            </ul>
+            <a href="reviewer.html" class="btn btn-primary ms-lg-3 nav-cta"><i class="bi bi-rocket-takeoff"></i> Analyze Resume</a>
+        </div>
+    </div>
+</nav>
+
+<section class="faq-section">
+    <div class="container">
+        <div class="section-header text-center mb-5">
+            <span class="section-badge"><i class="bi bi-question-circle"></i> FAQ</span>
+            <h1 class="section-title">Frequently Asked <span class="text-gradient">Questions</span></h1>
+            <p class="section-subtitle">Find answers to common questions about our resume analysis tool.</p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <h4 class="mb-3"><i class="bi bi-info-circle text-primary"></i> General</h4>
+                <div class="mb-4">
+                    <div class="faq-item">
+                        <button class="faq-question collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                            <span>What is AI Resume Reviewer?</span>
+                            <i class="bi bi-chevron-down"></i>
+                        </button>
+                        <div id="faq1" class="collapse" data-bs-parent="#faqAccordion">
+                            <div class="faq-answer">AI Resume Reviewer is a free online tool that analyzes your resume for ATS compatibility, grammar errors, formatting issues, keyword optimization, and provides professional feedback to help you land more interviews.</div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                            <span>Is it really free?</span>
+                            <i class="bi bi-chevron-down"></i>
+                        </button>
+                        <div id="faq2" class="collapse" data-bs-parent="#faqAccordion">
+                            <div class="faq-answer">Yes! AI Resume Reviewer is 100% free. There are no hidden charges, no premium plans, and no sign-up required. All features are available to everyone.</div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                            <span>Is my resume data safe?</span>
+                            <i class="bi bi-chevron-down"></i>
+                        </button>
+                        <div id="faq3" class="collapse" data-bs-parent="#faqAccordion">
+                            <div class="faq-answer">Absolutely. Your resume is processed locally and is never stored permanently on our servers. Once the analysis is complete, your file is automatically deleted.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h4 class="mb-3"><i class="bi bi-gear text-primary"></i> Features</h4>
+                <div class="mb-4">
+                    <div class="faq-item">
+                        <button class="faq-question collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                            <span>What file formats are supported?</span>
+                            <i class="bi bi-chevron-down"></i>
+                        </button>
+                        <div id="faq4" class="collapse" data-bs-parent="#faqAccordion">
+                            <div class="faq-answer">We support PDF, DOCX, DOC, TXT, PNG, JPG, and JPEG files. The maximum file size is 5MB. For best results, we recommend using PDF or DOCX format.</div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                            <span>What does the ATS score mean?</span>
+                            <i class="bi bi-chevron-down"></i>
+                        </button>
+                        <div id="faq5" class="collapse" data-bs-parent="#faqAccordion">
+                            <div class="faq-answer">The ATS (Applicant Tracking System) score measures how well your resume will perform when scanned by automated systems used by 98% of Fortune 500 companies. A higher score means better chances of passing the initial screening.</div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6">
+                            <span>How accurate is the analysis?</span>
+                            <i class="bi bi-chevron-down"></i>
+                        </button>
+                        <div id="faq6" class="collapse" data-bs-parent="#faqAccordion">
+                            <div class="faq-answer">Our rule-based engine uses industry-standard patterns and best practices to provide accurate analysis. When AI enhancement is enabled, the analysis becomes even more sophisticated and nuanced.</div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq7">
+                            <span>Can I download the analysis report?</span>
+                            <i class="bi bi-chevron-down"></i>
+                        </button>
+                        <div id="faq7" class="collapse" data-bs-parent="#faqAccordion">
+                            <div class="faq-answer">Yes! You can download a comprehensive HTML report of your analysis. You can also print it directly from your browser for offline reference.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h4 class="mb-3"><i class="bi bi-shield-check text-primary"></i> ATS &amp; Scoring</h4>
+                <div class="mb-4">
+                    <div class="faq-item">
+                        <button class="faq-question collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq8">
+                            <span>What is an ATS system?</span>
+                            <i class="bi bi-chevron-down"></i>
+                        </button>
+                        <div id="faq8" class="collapse" data-bs-parent="#faqAccordion">
+                            <div class="faq-answer">An Applicant Tracking System (ATS) is software used by employers to manage job applications. It scans, parses, and ranks resumes before a human ever sees them. 98% of Fortune 500 companies use ATS.</div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq9">
+                            <span>What score should I aim for?</span>
+                            <i class="bi bi-chevron-down"></i>
+                        </button>
+                        <div id="faq9" class="collapse" data-bs-parent="#faqAccordion">
+                            <div class="faq-answer">We recommend aiming for an overall score of 80+ and an ATS score of 75+. Resumes scoring above 80 are considered "Very Good" and have a significantly higher chance of passing ATS screening.</div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq10">
+                            <span>How can I improve my ATS score?</span>
+                            <i class="bi bi-chevron-down"></i>
+                        </button>
+                        <div id="faq10" class="collapse" data-bs-parent="#faqAccordion">
+                            <div class="faq-answer">Key tips: Use standard section headers (Experience, Education, Skills), include relevant keywords from the job description, use bullet points, avoid tables/graphics, save as PDF/DOCX, and quantify your achievements with numbers.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h4 class="mb-3"><i class="bi bi-cpu text-primary"></i> Technical</h4>
+                <div class="mb-4">
+                    <div class="faq-item">
+                        <button class="faq-question collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq11">
+                            <span>Does this require an internet connection?</span>
+                            <i class="bi bi-chevron-down"></i>
+                        </button>
+                        <div id="faq11" class="collapse" data-bs-parent="#faqAccordion">
+                            <div class="faq-answer">Yes, an internet connection is required to access the website and perform analysis. However, all processing happens in real-time and your data is never stored.</div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq12">
+                            <span>How does the AI enhancement work?</span>
+                            <i class="bi bi-chevron-down"></i>
+                        </button>
+                        <div id="faq12" class="collapse" data-bs-parent="#faqAccordion">
+                            <div class="faq-answer">By default, we use a comprehensive rule-based analysis engine. If you configure an API key for Gemini, OpenRouter, or OpenAI, the tool automatically enables AI-enhanced analysis for more sophisticated insights.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="footer-brand"><a href="index.html"><i class="bi bi-file-earmark-text-fill brand-icon"></i><span class="brand-text">AI Resume <span class="brand-highlight">Reviewer</span></span></a></div>
+                <p class="footer-desc">Get instant ATS analysis, professional scoring, and actionable feedback to improve your resume and land your dream job.</p>
+                <div class="social-links"><a href="#" class="social-link"><i class="bi bi-twitter-x"></i></a><a href="#" class="social-link"><i class="bi bi-linkedin"></i></a><a href="#" class="social-link"><i class="bi bi-github"></i></a></div>
+            </div>
+            <div class="col-lg-2 col-md-6">
+                <h5 class="footer-title">Quick Links</h5>
+                <ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="reviewer.html">Resume Review</a></li><li><a href="about.html">About Us</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li></ul>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <h5 class="footer-title">Features</h5>
+                <ul class="footer-links"><li><a href="reviewer.html"><i class="bi bi-check2"></i> ATS Score Analysis</a></li><li><a href="reviewer.html"><i class="bi bi-check2"></i> Grammar Checking</a></li><li><a href="reviewer.html"><i class="bi bi-check2"></i> Keyword Optimization</a></li><li><a href="reviewer.html"><i class="bi bi-check2"></i> Resume Rewriting</a></li></ul>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <h5 class="footer-title">Stay Updated</h5>
+                <p class="footer-desc">Get resume tips delivered to your inbox.</p>
+                <form class="newsletter-form" onsubmit="return false;"><div class="input-group"><input type="email" class="form-control" placeholder="Your email"><button class="btn btn-primary" type="submit"><i class="bi bi-send"></i></button></div></form>
+            </div>
+        </div>
+        <hr class="footer-divider">
+        <div class="row align-items-center">
+            <div class="col-md-6"><p class="footer-copyright">&copy; 2026 AI Resume Reviewer. All rights reserved.</p></div>
+            <div class="col-md-6 text-md-end"><p class="footer-copyright"><a href="#">Privacy Policy</a> <span class="mx-2">|</span> <a href="#">Terms of Service</a></p></div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>

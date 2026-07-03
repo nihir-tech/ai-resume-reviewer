@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Analysis Results - AI Resume Reviewer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <style>
+        .nav-pills .nav-link { background: var(--color-surface); border: 1px solid var(--color-border); color: var(--color-text-secondary); border-radius: var(--radius-xl); padding: 0.5rem 1.25rem; margin-right: 0.5rem; margin-bottom: 0.5rem; font-weight: 500; transition: var(--transition); }
+        .nav-pills .nav-link:hover { background: var(--color-surface-hover); color: var(--color-text); }
+        .nav-pills .nav-link.active { background: var(--gradient-primary); border-color: transparent; color: white; }
+        .nav-pills .nav-link i { margin-right: 0.35rem; }
+        .tab-content { min-height: 400px; }
+        .score-bar-item { margin-bottom: 1rem; }
+        .score-bar-item .bar-label { display: flex; justify-content: space-between; margin-bottom: 0.35rem; font-size: 0.9rem; }
+        .score-bar-item .bar-label span:first-child { color: var(--color-text-secondary); }
+        .score-bar-item .bar-label span:last-child { font-weight: 700; }
+        .stat-item { display: flex; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid var(--color-border); }
+        .stat-item:last-child { border-bottom: none; }
+        .stat-item .stat-label { color: var(--color-text-secondary); }
+        .stat-item .stat-value { font-weight: 700; }
+        .issue-list-item { padding: 0.75rem; margin-bottom: 0.5rem; background: var(--color-surface); border-radius: var(--radius-sm); border-left: 3px solid; }
+        .issue-list-item.critical { border-left-color: var(--color-danger); }
+        .issue-list-item.major { border-left-color: var(--color-warning); }
+        .issue-list-item.minor { border-left-color: var(--color-info); }
+        .positive-item, .negative-item { padding: 0.5rem 0; display: flex; align-items: flex-start; gap: 0.5rem; }
+        .positive-item i { color: var(--color-success); }
+        .negative-item i { color: var(--color-danger); }
+        .positive-item span, .negative-item span { font-size: 0.9rem; color: var(--color-text-secondary); }
+        .hr-verdict-box { padding: 1.25rem; border-radius: var(--radius-md); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 1rem; }
+        .hr-verdict-box.positive { background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.2); }
+        .hr-verdict-box.negative { background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.2); }
+        .hr-verdict-icon { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; }
+        .hr-verdict-box.positive .hr-verdict-icon { background: rgba(16, 185, 129, 0.2); color: var(--color-success); }
+        .hr-verdict-box.negative .hr-verdict-icon { background: rgba(239, 68, 68, 0.2); color: var(--color-danger); }
+        .rewritten-section { padding: 1.5rem; margin-bottom: 1rem; background: var(--color-surface); border-radius: var(--radius-md); border: 1px solid var(--color-border); }
+        .rewritten-section h6 { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem; }
+        .rewritten-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        @media (max-width: 767.98px) { .rewritten-compare { grid-template-columns: 1fr; } }
+        .rewritten-box { padding: 1rem; border-radius: var(--radius-sm); font-size: 0.9rem; line-height: 1.6; }
+        .rewritten-box.original { background: rgba(239, 68, 68, 0.05); border: 1px solid rgba(239, 68, 68, 0.2); }
+        .rewritten-box.improved { background: rgba(16, 185, 129, 0.05); border: 1px solid rgba(16, 185, 129, 0.2); }
+        .rewritten-box small { font-weight: 600; text-transform: uppercase; display: block; margin-bottom: 0.5rem; }
+        .rewritten-box.original small { color: var(--color-danger); }
+        .rewritten-box.improved small { color: var(--color-success); }
+        .rewritten-box p { color: var(--color-text-secondary); margin: 0; white-space: pre-line; }
+        .suggestion-card { padding: 1.5rem; margin-bottom: 1rem; }
+        .suggestion-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+        .suggestion-icon { width: 40px; height: 40px; border-radius: var(--radius-md); background: var(--color-primary-subtle); display: flex; align-items: center; justify-content: center; color: var(--color-primary); flex-shrink: 0; }
+        .suggestion-title { font-weight: 700; font-size: 1rem; }
+        .suggestion-comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .suggestion-reason { margin-top: 1rem; padding: 0.75rem; background: var(--color-primary-subtle); border-radius: var(--radius-sm); font-size: 0.85rem; color: var(--color-text-secondary); display: flex; align-items: flex-start; gap: 0.5rem; }
+        .suggestion-reason i { color: var(--color-primary); margin-top: 0.15rem; }
+        .keywords-container { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+        .keyword-tag { padding: 0.4rem 0.8rem; border-radius: var(--radius-xl); font-size: 0.8rem; font-weight: 500; }
+        .keyword-tag.missing { background: rgba(239, 68, 68, 0.1); color: var(--color-danger); border: 1px solid rgba(239, 68, 68, 0.2); }
+        .keyword-tag.present { background: rgba(16, 185, 129, 0.1); color: var(--color-success); border: 1px solid rgba(16, 185, 129, 0.2); }
+        .keyword-tag.suggested { background: rgba(99, 102, 241, 0.1); color: var(--color-primary-hover); border: 1px solid rgba(99, 102, 241, 0.2); }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+    <div class="container">
+        <a class="navbar-brand" href="index.html"><i class="bi bi-file-earmark-text-fill brand-icon"></i><span class="brand-text">AI Resume <span class="brand-highlight">Reviewer</span></span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-house-door"></i> Home</a></li>
+                <li class="nav-item"><a class="nav-link active" href="reviewer.html"><i class="bi bi-upload"></i> Resume Review</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html"><i class="bi bi-info-circle"></i> About</a></li>
+                <li class="nav-item"><a class="nav-link" href="faq.html"><i class="bi bi-question-circle"></i> FAQ</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html"><i class="bi bi-envelope"></i> Contact</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Dashboard Section -->
+<section class="dashboard-section">
+    <div class="container">
+        <div class="dashboard-header">
+            <div>
+                <h1 class="dashboard-title"><i class="bi bi-clipboard2-data"></i> Analysis Results</h1>
+                <p class="text-secondary mb-0" id="analysisDate"></p>
+            </div>
+            <div class="dashboard-actions">
+                <button class="btn btn-outline-light" onclick="window.print()"><i class="bi bi-printer"></i> Print</button>
+                <button class="btn btn-primary" onclick="downloadReport()"><i class="bi bi-download"></i> Download</button>
+                <a href="reviewer.html" class="btn btn-outline-light"><i class="bi bi-arrow-left"></i> New</a>
+            </div>
+        </div>
+
+        <!-- Overall Score -->
+        <div class="row mb-4">
+            <div class="col-lg-4">
+                <div class="glass-card p-4 text-center">
+                    <div class="circular-progress" id="overallProgress">
+                        <svg viewBox="0 0 36 36">
+                            <path class="track" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                            <path class="fill" id="overallFill" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                        </svg>
+                        <div class="value"><span id="overallScoreNum">0</span><span class="label">Overall Score</span></div>
+                    </div>
+                    <h4 id="overallLabel" class="mt-2">Loading...</h4>
+                </div>
+            </div>
+            <div class="col-lg-8">
+                <div class="row g-3">
+                    <div class="col-6 col-md-3"><div class="glass-card score-card"><div class="score-card-icon text-primary"><i class="bi bi-shield-check"></i></div><div class="score-card-value" id="atsScore">--</div><div class="score-card-label">ATS Score</div></div></div>
+                    <div class="col-6 col-md-3"><div class="glass-card score-card"><div class="score-card-icon text-success"><i class="bi bi-person-check"></i></div><div class="score-card-value" id="recruiterScore">--</div><div class="score-card-label">Recruiter</div></div></div>
+                    <div class="col-6 col-md-3"><div class="glass-card score-card"><div class="score-card-icon text-info"><i class="bi bi-percent"></i></div><div class="score-card-value" id="interviewProb">--%</div><div class="score-card-label">Interview</div></div></div>
+                    <div class="col-6 col-md-3"><div class="glass-card score-card"><div class="score-card-icon text-warning"><i class="bi bi-briefcase"></i></div><div class="score-card-value" id="hiringProb">--%</div><div class="score-card-label">Hiring</div></div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Score Breakdown -->
+        <div class="row mb-4">
+            <div class="col-lg-8"><div class="glass-card p-4"><h5 class="mb-4"><i class="bi bi-bar-chart"></i> Score Breakdown</h5><div id="scoreBreakdown"></div></div></div>
+            <div class="col-lg-4"><div class="glass-card p-4"><h5 class="mb-4"><i class="bi bi-pie-chart"></i> Distribution</h5><div id="scorePieChart"></div></div></div>
+        </div>
+
+        <!-- Tabs -->
+        <ul class="nav nav-pills mb-4 flex-wrap" id="analysisTabs">
+            <li class="nav-item"><button class="nav-link active" data-tab="issues"><i class="bi bi-exclamation-triangle"></i> Issues</button></li>
+            <li class="nav-item"><button class="nav-link" data-tab="suggestions"><i class="bi bi-lightbulb"></i> Suggestions</button></li>
+            <li class="nav-item"><button class="nav-link" data-tab="rewritten"><i class="bi bi-pen"></i> Rewritten</button></li>
+            <li class="nav-item"><button class="nav-link" data-tab="keywords"><i class="bi bi-key"></i> Keywords</button></li>
+            <li class="nav-item"><button class="nav-link" data-tab="hrfeedback"><i class="bi bi-person-badge"></i> HR Feedback</button></li>
+        </ul>
+
+        <!-- Tab Content -->
+        <div class="tab-content" id="tabContent">
+            <div class="tab-pane fade show active" id="issuesTab">
+                <div class="row">
+                    <div class="col-lg-6"><h5 class="mb-3"><i class="bi bi-x-octagon text-danger"></i> Critical</h5><div id="criticalIssues"></div></div>
+                    <div class="col-lg-6"><h5 class="mb-3"><i class="bi bi-exclamation-circle text-warning"></i> Major</h5><div id="majorIssues"></div><h5 class="mt-4 mb-3"><i class="bi bi-info-circle text-info"></i> Minor</h5><div id="minorIssues"></div></div>
+                </div>
+            </div>
+            <div class="tab-pane fade" id="suggestionsTab"><div id="suggestionsList"></div></div>
+            <div class="tab-pane fade" id="rewrittenTab"><div id="rewrittenContent"></div></div>
+            <div class="tab-pane fade" id="keywordsTab">
+                <div class="row">
+                    <div class="col-lg-6"><div class="glass-card p-4"><h5><i class="bi bi-check-circle text-success"></i> Found</h5><div id="foundKeywords" class="keywords-container mt-3"></div></div></div>
+                    <div class="col-lg-6"><div class="glass-card p-4"><h5><i class="bi bi-x-circle text-danger"></i> Missing</h5><div id="missingKeywords" class="keywords-container mt-3"></div></div></div>
+                </div>
+                <div class="glass-card p-4 mt-4"><h5><i class="bi bi-plus-circle text-primary"></i> Suggested</h5><div id="suggestedKeywords" class="keywords-container mt-3"></div></div>
+            </div>
+            <div class="tab-pane fade" id="hrfeedbackTab">
+                <div class="row">
+                    <div class="col-lg-8"><div class="glass-card p-4"><h5 class="mb-4"><i class="bi bi-person-badge"></i> HR Manager Feedback</h5><div id="hrVerdict"></div><div class="row"><div class="col-md-6"><h6 class="text-success"><i class="bi bi-check-circle"></i> Positives</h6><ul id="positivePoints" class="list-unstyled"></ul></div><div class="col-md-6"><h6 class="text-danger"><i class="bi bi-x-circle"></i> Improvements</h6><ul id="negativePoints" class="list-unstyled"></ul></div></div></div></div>
+                    <div class="col-lg-4"><div class="glass-card p-4"><h5 class="mb-3">Text Stats</h5><div id="textStats"></div></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6"><p class="footer-copyright">&copy; 2026 AI Resume Reviewer. All rights reserved.</p></div>
+            <div class="col-md-6 text-md-end"><p class="footer-copyright"><a href="index.html">Home</a></p></div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/ats-engine.js"></script>
+<script src="js/analyzer.js"></script>
+<script src="js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    let data = null;
+    try { data = JSON.parse(sessionStorage.getItem('resumeAnalysis')); } catch(e) {}
+    if (!data) { data = generateDefaultAnalysis(); }
+    renderDashboard(data);
+    initTabs();
+});
+
+function generateDefaultAnalysis() {
+    return ResumeAnalyzer.analyze('Sample resume content for demonstration purposes. This is a default analysis.', 'pdf');
+}
+
+function renderDashboard(data) {
+    document.getElementById('analysisDate').textContent = 'Analyzed on ' + new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+    const circumference = 2 * Math.PI * 15.9155;
+    const fillAmount = (data.overall_score / 100) * circumference;
+    document.getElementById('overallFill').style.strokeDasharray = fillAmount + ', ' + circumference;
+    document.getElementById('overallFill').style.stroke = data.overall_color === 'success' ? '#10b981' : data.overall_color === 'warning' ? '#f59e0b' : '#ef4444';
+    document.getElementById('overallScoreNum').textContent = data.overall_score;
+    document.getElementById('overallLabel').textContent = data.overall_label;
+
+    document.getElementById('atsScore').textContent = data.scores.ats;
+    document.getElementById('recruiterScore').textContent = data.scores.recruiter;
+    document.getElementById('interviewProb').textContent = data.probabilities.interview + '%';
+    document.getElementById('hiringProb').textContent = data.probabilities.hiring + '%';
+
+    const breakdown = document.getElementById('scoreBreakdown');
+    const labels = { ats:'ATS', grammar:'Grammar', formatting:'Formatting', keywords:'Keywords', skills:'Skills', experience:'Experience', education:'Education', projects:'Projects', achievements:'Achievements', readability:'Readability', professionalism:'Professionalism' };
+    let html = '';
+    for (const [key, label] of Object.entries(labels)) {
+        const s = data.scores[key];
+        const c = s >= 80 ? 'bg-success' : s >= 60 ? 'bg-warning' : 'bg-danger';
+        html += `<div class="score-bar-item"><div class="bar-label"><span>${label}</span><span>${s}%</span></div><div class="progress"><div class="progress-bar ${c}" style="width:0%" data-target="${s}"></div></div></div>`;
+    }
+    breakdown.innerHTML = html;
+    setTimeout(function() { breakdown.querySelectorAll('.progress-bar').forEach(b => b.style.width = b.dataset.target + '%'); }, 300);
+
+    const pieData = [
+        { label: 'ATS', value: data.scores.ats, color: '#6366f1' },
+        { label: 'Grammar', value: data.scores.grammar, color: '#10b981' },
+        { label: 'Skills', value: data.scores.skills, color: '#06b6d4' },
+        { label: 'Experience', value: data.scores.experience, color: '#f59e0b' },
+        { label: 'Other', value: Math.round((data.scores.formatting + data.scores.education + data.scores.readability) / 3), color: '#a855f7' }
+    ];
+    let total = pieData.reduce((s, d) => s + d.value, 0);
+    let grads = [], cp = 0;
+    pieData.forEach(d => { const np = cp + (d.value/total)*100; grads.push(d.color+' '+cp+'% '+np+'%'); cp = np; });
+    document.getElementById('scorePieChart').innerHTML = '<div class="d-flex align-items-center gap-3"><div style="width:140px;height:140px;border-radius:50%;background:conic-gradient('+grads.join(',')+');flex-shrink:0;"></div><div>'+pieData.map(d=>'<div class="d-flex align-items-center gap-2 mb-2"><div style="width:12px;height:12px;border-radius:3px;background:'+d.color+';"></div><small class="text-secondary">'+d.label+': <strong>'+d.value+'%</strong></small></div>').join('')+'</div></div>';
+
+    renderIssues(data.ats.issues || []);
+    renderSuggestions(data.suggestions || []);
+    renderRewritten(data.rewritten || {});
+    renderKeywords(data.keywords || {});
+    renderHRFeedback(data.hr_feedback || {}, data.text_stats || {});
+}
+
+function renderIssues(issues) {
+    const c = issues.filter(i=>i.type==='critical'), m = issues.filter(i=>i.type==='major'), n = issues.filter(i=>i.type==='minor');
+    document.getElementById('criticalIssues').innerHTML = c.length ? c.map(i=>'<div class="issue-list-item critical"><strong>'+i.title+'</strong><p class="mb-1 text-secondary">'+i.description+'</p><small class="text-success"><i class="bi bi-lightbulb"></i> '+i.fix+'</small></div>').join('') : '<p class="text-secondary">No critical issues!</p>';
+    document.getElementById('majorIssues').innerHTML = m.length ? m.map(i=>'<div class="issue-list-item major"><strong>'+i.title+'</strong><p class="mb-1 text-secondary">'+i.description+'</p><small class="text-success"><i class="bi bi-lightbulb"></i> '+i.fix+'</small></div>').join('') : '<p class="text-secondary">No major issues!</p>';
+    document.getElementById('minorIssues').innerHTML = n.length ? n.map(i=>'<div class="issue-list-item minor"><strong>'+i.title+'</strong><p class="mb-1 text-secondary">'+i.description+'</p><small class="text-success"><i class="bi bi-lightbulb"></i> '+i.fix+'</small></div>').join('') : '<p class="text-secondary">No minor issues!</p>';
+}
+
+function renderSuggestions(s) {
+    document.getElementById('suggestionsList').innerHTML = s.map(x=>'<div class="glass-card suggestion-card"><div class="suggestion-header"><div class="suggestion-icon"><i class="bi '+x.icon+'"></i></div><span class="suggestion-title">'+x.category+'</span></div><div class="suggestion-comparison"><div class="rewritten-box original"><small>Current</small><p>'+x.current+'</p></div><div class="rewritten-box improved"><small>Suggested</small><p>'+x.improved+'</p></div></div><div class="suggestion-reason"><i class="bi bi-info-circle"></i> '+x.reason+'</div></div>').join('');
+}
+
+function renderRewritten(r) {
+    let h = '';
+    for (const [k, s] of Object.entries(r)) {
+        h += '<div class="rewritten-section"><h6><i class="bi bi-pen"></i> '+k.charAt(0).toUpperCase()+k.slice(1)+'</h6><div class="rewritten-compare"><div class="rewritten-box original"><small>Your Version</small><p>'+s.original+'</p></div><div class="rewritten-box improved"><small>Improved</small><p>'+s.improved+'</p></div></div>'+(s.note?'<small class="text-secondary d-block mt-2"><i class="bi bi-info-circle"></i> '+s.note+'</small>':'')+'</div>';
+    }
+    document.getElementById('rewrittenContent').innerHTML = h || '<p class="text-secondary">No rewritten content.</p>';
+}
+
+function renderKeywords(k) {
+    document.getElementById('foundKeywords').innerHTML = (k.found||[]).map(x=>'<span class="keyword-tag present"><i class="bi bi-check"></i> '+x+'</span>').join('') || '<p class="text-secondary">None found.</p>';
+    document.getElementById('missingKeywords').innerHTML = (k.missing_technical||[]).concat(k.missing_soft||[]).map(x=>'<span class="keyword-tag missing"><i class="bi bi-x"></i> '+x+'</span>').join('') || '<p class="text-secondary">None missing!</p>';
+    document.getElementById('suggestedKeywords').innerHTML = (k.suggested||[]).map(x=>'<span class="keyword-tag suggested"><i class="bi bi-plus"></i> '+x+'</span>').join('') || '<p class="text-secondary">None.</p>';
+}
+
+function renderHRFeedback(hr, stats) {
+    document.getElementById('hrVerdict').innerHTML = '<div class="hr-verdict-box '+(hr.would_shortlist?'positive':'negative')+'"><div class="hr-verdict-icon"><i class="bi '+(hr.would_shortlist?'bi-check-circle':'bi-x-circle')+'"></i></div><div><h5>'+(hr.would_shortlist?'Would Shortlist':'Would Not Shortlist')+'</h5><p>'+hr.reason+'</p></div></div><div class="hr-verdict-box '+(hr.would_interview?'positive':'negative')+'"><div class="hr-verdict-icon"><i class="bi '+(hr.would_interview?'bi-check-circle':'bi-x-circle')+'"></i></div><div><h5>'+(hr.would_interview?'Would Interview':'Would Not Interview')+'</h5><p>'+(hr.would_interview?'Meets threshold for interview call.':'Needs improvement before interview.')+'</p></div></div>';
+    document.getElementById('positivePoints').innerHTML = (hr.positive_points||[]).map(p=>'<li class="positive-item"><i class="bi bi-check-circle-fill"></i><span>'+p+'</span></li>').join('');
+    document.getElementById('negativePoints').innerHTML = (hr.negative_points||[]).map(p=>'<li class="negative-item"><i class="bi bi-x-circle-fill"></i><span>'+p+'</span></li>').join('');
+    document.getElementById('textStats').innerHTML = '<div class="stat-item"><span class="stat-label">Words</span><span class="stat-value">'+(stats.word_count||0)+'</span></div><div class="stat-item"><span class="stat-label">Lines</span><span class="stat-value">'+(stats.line_count||0)+'</span></div><div class="stat-item"><span class="stat-label">Characters</span><span class="stat-value">'+(stats.char_count||0)+'</span></div><div class="stat-item"><span class="stat-label">Avg Words/Line</span><span class="stat-value">'+(stats.avg_words_per_line||0)+'</span></div>';
+}
+
+function initTabs() {
+    document.querySelectorAll('[data-tab]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('[data-tab]').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-pane').forEach(t => { t.classList.remove('show', 'active'); });
+            this.classList.add('active');
+            document.getElementById(this.dataset.tab + 'Tab').classList.add('show', 'active');
+        });
+    });
+}
+
+function downloadReport() {
+    const data = JSON.parse(sessionStorage.getItem('resumeAnalysis')) || generateDefaultAnalysis();
+    let r = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Resume Report</title><style>body{font-family:Arial;max-width:800px;margin:0 auto;padding:20px;color:#333}h1{color:#6366f1;border-bottom:2px solid #6366f1;padding-bottom:10px}h2{color:#555;margin-top:30px}.s{display:inline-block;padding:10px 20px;border-radius:8px;margin:4px;font-weight:bold}.g{background:#d4edda;color:#155724}.a{background:#fff3cd;color:#856404}.p{background:#f8d7da;color:#721c24}table{width:100%;border-collapse:collapse;margin:10px 0}th,td{padding:8px;border:1px solid #ddd;text-align:left}th{background:#f5f5f5}</style></head><body><h1>Resume Analysis Report</h1><p>Generated: '+new Date().toLocaleDateString()+'</p><h2>Overall: '+data.overall_score+'/100 ('+data.overall_label+')</h2><div><div class="s '+(data.scores.ats>=70?'g':'p')+'">ATS: '+data.scores.ats+'%</div><div class="s '+(data.scores.grammar>=70?'g':'p')+'">Grammar: '+data.scores.grammar+'%</div><div class="s '+(data.scores.skills>=70?'g':'p')+'">Skills: '+data.scores.skills+'%</div></div><h2>Issues</h2>'+(data.ats.issues||[]).map(i=>'<p><strong>'+i.title+'</strong>: '+i.description+' <em>Fix: '+i.fix+'</em></p>').join('')+'<h2>HR Feedback</h2><p>Shortlist: '+(data.hr_feedback.would_shortlist?'Yes':'No')+'</p><p>Interview: '+(data.hr_feedback.would_interview?'Yes':'No')+'</p></body></html>';
+    const b = new Blob([r], {type:'text/html'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'resume-report.html'; a.click();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+RewriteEngine On
+
+# Redirect to HTTPS in production
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Handle assets directly
+RewriteRule ^css/ - [L]
+RewriteRule ^js/ - [L]
+RewriteRule ^assets/ - [L]
+RewriteRule ^uploads/ - [F,L]
+RewriteRule ^reports/ - [F,L]
+
+# Route clean URLs
+RewriteRule ^about$ about.php [L]
+RewriteRule ^contact$ contact.php [L]
+RewriteRule ^faq$ faq.php [L]
+RewriteRule ^reviewer$ reviewer.php [L]
+RewriteRule ^review$ review.php [L]
+RewriteRule ^report$ report.php [L]
+
+# Custom 404 error page
+ErrorDocument 404 /AI-Resume-Reviewer/404.php
+
+# Prevent directory listing
+Options -Indexes
+
+# Protect sensitive files
+<FilesMatch "\.(env|log|ini|sh|sql)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>

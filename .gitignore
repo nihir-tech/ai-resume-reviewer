@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+
+# Logs
+logs/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# PHP files (keep for reference, not needed for static site)
+php/
+includes/config.php
+includes/helpers.php
+includes/header.php
+includes/footer.php
+
+# Upload and report directories (protected)
+uploads/*
+!uploads/.htaccess
+!uploads/index.php
+reports/*
+!reports/.htaccess
+!reports/index.php
+
+# Generated files
+*.tmp
+*.bak
